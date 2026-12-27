@@ -1,0 +1,15 @@
+name: w6a-artifact
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: make artifact
+        run: printf 'W6A-ACTIONS-ARTIFACT-CANARY\n' > w6a-canary.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w6a-artifact
+          path: w6a-canary.txt
